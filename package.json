@@ -1,0 +1,65 @@
+{
+  "name": "sms-service",
+  "version": "2.0.0",
+  "description": "SMS gateway service with templates and Redis queue",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/src/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.prod.json",
+    "start": "node dist/src/server.js",
+    "dev": "ts-node src/server.ts",
+    "test": "node node_modules/jest/bin/jest.js --config ./tests/jest.config.ts",
+    "test:coverage": "node node_modules/jest/bin/jest.js --config ./tests/jest.config.ts --coverage",
+    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "mikro-orm": "mikro-orm --config ./src/mikro-orm.config.ts",
+    "migrate": "npm run mikro-orm -- migration:up",
+    "migrate:create": "npm run mikro-orm -- migration:create",
+    "schema:update": "npm run mikro-orm -- schema:update --run"
+  },
+  "dependencies": {
+    "@mikro-orm/cli": "^7.2.13",
+    "@mikro-orm/core": "^7.2.13",
+    "@mikro-orm/decorators": "^7.2.13",
+    "@mikro-orm/migrations": "^7.2.13",
+    "@mikro-orm/postgresql": "^7.2.13",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.0",
+    "reflect-metadata": "^0.2.2",
+    "smpp": "^0.6.0-rc.4",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.14.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.14.0",
+    "@types/supertest": "^7.2.1",
+    "@types/swagger-ui-express": "^4.1.6",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.3.3",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "semi": true,
+    "printWidth": 100,
+    "trailingComma": "es5"
+  }
+}

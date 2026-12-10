@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+logs
+.git
+.env
+*.log
+plans
+README.md
