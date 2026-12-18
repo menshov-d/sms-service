@@ -16,7 +16,7 @@ SMS-шлюз для отправки сообщений через SMPP-прот
 - **SMPP** — протокол отправки через оператора связи
 
 Подробное описание алгоритма работы сервиса — в
-[`docs/architecture.md`](docs/architecture.md).
+[`architecture.md`](architecture.md).
 
 ## Структура проекта
 
